@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>popup</title>
+
+  <style> 
+    .popup{
+      width: 400px;
+      height: 400px;
+      background: whitesmoke;
+      border-radius:10px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%) scale(0.1);
+      text-align: center;
+      visibility: hidden;
+      transition: transform 0.5s;
+    }
+    .popup img{
+      width: 150px;
+      height: 150px;
+      margin-top: 0px;
+    }
+    .popup h2{
+      margin-top: 20px;
+      font-size: 30px;
+    }
+    .popup p{
+      font-size: 20px;
+    }
+    .popup button{
+      width: 80%;
+      border-radius: 10px;
+      margin-top: 20px;
+      background: lightgreen;
+      font-size: 25px;
+      padding: 20px;
+      cursor: pointer;
+    }
+    .appear{
+      visibility: visible;
+      transform: translate(-50%,-50%) scale(1.0);
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <button onclick="openPopup()">Buy</button>
+    
+  <div class="popup" id="popup">
+    <img src="../images/shop.png">
+    <h2>Purchased</h2>
+    <p>Thank you for shopping with us</p>
+    <button type="button" onclick="closePopup()">Go back</button>
+  </div>
+  </div>
+
+  <script>
+    popup= document.getElementById("popup");
+
+    function openPopup(){
+      popup.classList.add("appear");
+    }
+
+    function closePopup(){
+      popup.classList.remove("appear");
+    }
+  </script>
+</body>
+</html>
